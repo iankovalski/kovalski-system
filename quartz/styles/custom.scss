@@ -1,3 +1,56 @@
-@use "./base.scss";
+/* --- RESET HACKER --- */
+:root {
+  --font-body: 'VT323', monospace;
+  --font-header: 'VT323', monospace;
+}
 
-// put your custom CSS here!
+* {
+  border-radius: 0px !important; /* Remove curvas */
+  box-shadow: none !important;   /* Remove sombras */
+}
+
+/* Fundo da página e texto garantidos */
+body {
+  background-color: #050505;
+  color: #33ff33;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem; /* Aumenta um pouco a letra pq a VT323 é pequena */
+}
+
+/* --- EFEITO CURSOR PISCANTE NOS LINKS --- */
+a.internal {
+  text-decoration: none;
+  border-bottom: 1px dashed #003300;
+}
+
+a.internal:hover {
+  background-color: var(--secondary);
+  color: #000 !important; /* Texto fica preto no fundo verde neon */
+  transition: 0s; /* Mudança instantânea, sem suavidade */
+}
+
+/* O cursor piscante (_) */
+a.internal:hover::after {
+  content: "_";
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --- CAIXAS DE CÓDIGO E BLOCKQUOTES --- */
+code, pre, blockquote, .callout {
+  border: 1px solid var(--secondary) !important;
+  background-color: #001100 !important;
+  color: var(--secondary) !important;
+}
+
+/* Títulos em MAIÚSCULO */
+h1, h2, h3 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
